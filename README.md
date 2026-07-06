@@ -19,4 +19,4 @@ Choco Lux is an elegant e-commerce website for a premium chocolate brand.
 
 ## Author
 
-Adam Dariouich
+Adam Driouich
