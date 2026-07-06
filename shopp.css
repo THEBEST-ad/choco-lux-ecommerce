@@ -1,0 +1,486 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans Italic', sans-serif;
+    background: linear-gradient(135deg, #fdfaf7 0%, #f7f0e8 100%);
+    color: #2c2418;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* ========== CUSTOM SCROLLBAR ========== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e8dfd3;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #d4af6a, #b88b2c);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #e2bc7c, #c69c3e);
+}
+
+/* ========== HEADER / NAVIGATION ========== */
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(255, 252, 247, 0.98);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(212, 175, 106, 0.2);
+}
+
+header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, #c6a86b 0%, #8b6914 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: uppercase;
+    position: relative;
+}
+
+header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #d4af6a, transparent);
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #4a3a2a;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav ul li a::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #d4af6a, #b88b2c);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::before {
+    width: 100%;
+}
+
+nav ul li a:hover {
+    color: #b88b2c;
+    transform: translateY(-2px);
+}
+
+/* ========== FIRST SECTION (HERO) ========== */
+#first {
+    margin-top: 4rem;
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    background: linear-gradient(180deg, #fdfaf7 0%, #f7f0e8 100%);
+    position: relative;
+}
+
+#first::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #d4af6a, #b88b2c, #d4af6a, transparent);
+}
+
+#first div {
+    background: linear-gradient(135deg, #1a1a1a, #2c2418);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(212, 175, 106, 0.3);
+    transition: transform 0.3s ease;
+}
+
+#first div:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+#first svg {
+    color: #d4af6a;
+    stroke-width: 1.5;
+}
+
+#first h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #2c2418;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+}
+
+/* تم تعديل الاسم إلى شيء أكثر احترافية */
+#first h1::after {
+    content: 'ADAM DRIOUICH';
+    position: absolute;
+    font-size: 2rem;
+    margin-left: 10px;
+    opacity: 0;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-10px); }
+}
+
+/* ========== SECOND SECTION (FILTERS) ========== */
+#second {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+    padding: 0 1rem;
+}
+
+#second ul {
+    display: inline-flex;
+    justify-content: center;
+    list-style: none;
+    gap: 0.8rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 1.5rem;
+    border-radius: 100px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(212, 175, 106, 0.3);
+}
+
+#second ul li a {
+    text-decoration: none;
+    color: #5c4a32;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+#second ul li a:hover {
+    background: linear-gradient(135deg, #d4af6a, #b88b2c);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 106, 0.4);
+}
+
+/* ========== PRODUCT GRID ========== */
+.third {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    justify-content: center;
+    padding: 2rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ========== CARD STYLES - متوافق مع هيكل PHP ========== */
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0;
+    background: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(212, 175, 106, 0.15);
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #d4af6a, #f4e4bc, #d4af6a);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.12);
+    border-color: rgba(212, 175, 106, 0.4);
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #2c2418;
+    margin: 0.5rem 1rem 0;
+    text-align: center;
+}
+
+.card p {
+    font-size: 0.85rem;
+    color: #7a6b58;
+    text-align: center;
+    padding: 0 1rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* سعر المنتج - متوافق مع h4 */
+.card h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #b88b2c;
+    margin: 0.3rem 0;
+}
+
+/* الرابط الذي يحتوي على الزر */
+.card a {
+    text-decoration: none;
+    width: calc(100% - 2rem);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+/* زر Add to cart */
+.card button {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, #2c2418, #1a1510);
+    color: #f9f3e7;
+    border: none;
+    border-radius: 60px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-family: 'Inter', sans-serif;
+}
+
+.card button:hover {
+    background: linear-gradient(135deg, #3a3024, #2a2018);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card button:active {
+    transform: translateY(1px);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.1s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.2s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.3s; }
+.card:nth-child(7) { animation-delay: 0.35s; }
+.card:nth-child(8) { animation-delay: 0.4s; }
+.card:nth-child(9) { animation-delay: 0.45s; }
+.card:nth-child(10) { animation-delay: 0.5s; }
+.card:nth-child(11) { animation-delay: 0.55s; }
+.card:nth-child(12) { animation-delay: 0.6s; }
+
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    header h2 {
+        font-size: 1.3rem;
+    }
+    
+    nav ul {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    #first h1 {
+        font-size: 2rem;
+    }
+    
+    #first div {
+        width: 60px;
+        height: 60px;
+    }
+    
+    #second ul {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.8rem;
+        border-radius: 30px;
+    }
+    
+    #second ul li a {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.75rem;
+    }
+    
+    .third {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    
+    .card img {
+        height: 220px;
+    }
+    
+    .card h4 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .third {
+        grid-template-columns: 1fr;
+    }
+    
+    #first h1 {
+        font-size: 1.5rem;
+    }
+}
+
+
+.third:empty::before {
+    content: "# No products found #";
+    display: block;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #b88b2c;
+    padding: 4rem;
+    font-family: 'Playfair Display', serif;
+}
+
+
+::selection {
+    background: #d4af6a;
+    color: #1a1510;
+}
+
+a, button {
+    cursor: pointer;
+}
+
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 25% 50%, rgba(212, 175, 106, 0.03) 1%, transparent 1%);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+nav ul li a.active {
+    color: #d4af6a;
+}
+
+nav ul li a.active::before {
+    width: 100%;
+}

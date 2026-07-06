@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f5f2;
+  color: #3e2723;
+}
+
+
+
+header {
+  width: 100%;
+  background-color: #3e2723;
+  color: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 8%;
+}
+
+.logo h1 {
+  font-size: 28px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #d4a373;
+}
+
+
+
+section {
+  width: min(90%, 900px);
+  margin: 40px auto;
+}
+
+
+
+.add-product {
+  background-color: white;
+  padding: 30px;
+
+  border-radius: 15px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.add-product h2 {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+
+  padding: 12px;
+  margin-top: 8px;
+
+  border: 1px solid #ccc;
+  border-radius: 8px;
+
+  outline: none;
+}
+
+textarea {
+  resize: none;
+  height: 120px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #d4a373;
+}
+
+
+
+button {
+  border: none;
+  border-radius: 8px;
+
+  padding: 12px 20px;
+
+  background-color: #3e2723;
+  color: white;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #5c4033;
+  transform: scale(1.03);
+}
+
+
+
+.products-list {
+  background-color: white;
+  padding: 30px;
+
+  border-radius: 15px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.products-list h2 {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.product-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px;
+
+  border-bottom: 1px solid #ddd;
+}
+
+.product-item p {
+  font-weight: bold;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+
+
+footer {
+  margin-top: 50px;
+  padding: 20px;
+
+  text-align: center;
+
+  background-color: #3e2723;
+  color: white;
+}
+
+
+
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .product-item {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+}
